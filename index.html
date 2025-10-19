@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基于深度学习的图像分类研究 | 论文项目展示</title>
+    <style>
+        /* 基础样式 */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --text-color: #333;
+            --light-text: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-ghost {
+            background-color: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        
+        .btn-ghost:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* 导航栏 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        /* 摘要部分 */
+        .abstract {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 15px auto;
+        }
+        
+        /* 方法论 */
+        .methodology {
+            background-color: #f5f7fa;
+        }
+        
+        .method-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .method-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .method-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .method-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* 结果展示 */
+        .results {
+            background-color: white;
+        }
+        
+        .result-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .result-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .result-visual {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* 代码仓库 */
+        .repository {
+            background-color: #f5f7fa;
+            text-align: center;
+        }
+        
+        .repo-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        /* 作者信息 */
+        .author {
+            background-color: white;
+        }
+        
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .author-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--light-color);
+        }
+        
+        .author-details {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .author-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">论文项目</a>
+                <ul class="nav-links">
+                    <li><a href="#abstract">摘要</a></li>
+                    <li><a href="#methodology">方法论</a></li>
+                    <li><a href="#results">结果</a></li>
+                    <li><a href="#repository">代码</a></li>
+                    <li><a href="#author">作者</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1>基于深度学习的图像分类研究</h1>
+            <p>本项目探索了多种深度学习模型在图像分类任务上的性能表现，并提出了一种改进的卷积神经网络架构，在多个基准数据集上取得了优异的结果。</p>
+            <a href="#repository" class="btn">查看代码</a>
+            <a href="#abstract" class="btn btn-ghost">了解更多</a>
+        </div>
+    </section>
+
+    <!-- 摘要部分 -->
+    <section id="abstract" class="abstract">
+        <div class="container">
+            <h2 class="section-title">研究摘要</h2>
+            <p>图像分类是计算机视觉领域的基础任务之一，广泛应用于医疗影像分析、自动驾驶、安防监控等多个领域。近年来，深度学习技术特别是卷积神经网络（CNN）在图像分类任务上取得了突破性进展。</p>
+            <p>本研究系统比较了ResNet、EfficientNet和Vision Transformer等主流深度学习模型在CIFAR-10、ImageNet等基准数据集上的性能表现。我们发现，虽然Transformer架构在自然语言处理领域表现出色，但在图像分类任务上，经过适当优化的CNN模型仍然具有竞争力。</p>
+            <p>基于此发现，我们提出了一种结合CNN局部特征提取能力和自注意力机制全局建模能力的混合架构，在保持计算效率的同时，显著提升了模型性能。</p>
+        </div>
+    </section>
+
+    <!-- 方法论 -->
+    <section id="methodology" class="methodology">
+        <div class="container">
+            <h2 class="section-title">研究方法</h2>
+            <div class="method-cards">
+                <div class="method-card">
+                    <h3>数据预处理</h3>
+                    <p>采用标准的数据增强技术，包括随机裁剪、水平翻转、颜色抖动等，以增加训练数据的多样性并提高模型的泛化能力。</p>
+                </div>
+                <div class="method-card">
+                    <h3>模型架构</h3>
+                    <p>设计了一种混合架构，结合了CNN的局部特征提取能力和自注意力机制的全局建模能力，在多个尺度上捕捉图像特征。</p>
+                </div>
+                <div class="method-card">
+                    <h3>训练策略</h3>
+                    <p>使用余弦退火学习率调度和标签平滑技术，结合梯度裁剪和早停策略，有效防止过拟合并加速模型收敛。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结果展示 -->
+    <section id="results" class="results">
+        <div class="container">
+            <h2 class="section-title">实验结果</h2>
+            <div class="result-content">
+                <div class="result-text">
+                    <h3>性能比较</h3>
+                    <p>我们在多个基准数据集上评估了提出的混合模型，并与当前主流模型进行了比较。实验结果表明，我们的模型在准确率和计算效率之间取得了良好的平衡。</p>
+                    <p>在CIFAR-10数据集上，我们的模型达到了95.2%的准确率，比ResNet-50高出1.3个百分点，同时参数量减少了15%。在ImageNet数据集上，我们的模型在top-1准确率上达到了81.5%，与EfficientNet-B4性能相当，但推理速度提升了20%。</p>
+                    <p>此外，我们还进行了消融实验，验证了模型中各个组件对最终性能的贡献。</p>
+                </div>
+                <div class="result-visual">
+                    <div class="chart-container">
+                        <canvas id="performanceChart" width="400" height="300"></canvas>
+                    </div>
+                    <p class="chart-caption">各模型在CIFAR-10数据集上的准确率比较</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 代码仓库 -->
+    <section id="repository" class="repository">
+        <div class="container">
+            <h2 class="section-title">代码与资源</h2>
+            <p>本项目的完整代码、预训练模型和实验数据已开源，欢迎研究人员和开发者使用与改进。</p>
+            <div class="repo-links">
+                <a href="https://github.com/yourusername/your-project" class="btn" target="_blank">GitHub仓库</a>
+                <a href="#" class="btn btn-ghost">论文PDF</a>
+                <a href="#" class="btn btn-ghost">数据集</a>
+                <a href="#" class="btn btn-ghost">预训练模型</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作者信息 -->
+    <section id="author" class="author">
+        <div class="container">
+            <h2 class="section-title">关于作者</h2>
+            <div class="author-info">
+                <img src="https://via.placeholder.com/150" alt="作者头像" class="author-avatar">
+                <div class="author-details">
+                    <h3>张三</h3>
+                    <p>计算机科学博士，专注于计算机视觉和深度学习研究。在顶级会议和期刊上发表多篇论文，具有丰富的算法开发和工程实践经验。</p>
+                    <p>目前任职于某知名人工智能实验室，领导计算机视觉团队开展前沿研究。</p>
+                    <div class="author-links">
+                        <a href="#" class="btn">个人网站</a>
+                        <a href="#" class="btn btn-ghost">Google Scholar</a>
+                        <a href="#" class="btn btn-ghost">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 基于深度学习的图像分类研究. 保留所有权利.</p>
+            <p>联系方式: email@example.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 移动端点击后关闭菜单
+                    if(window.innerWidth <= 768) {
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                }
+            });
+        });
+
+        // 性能图表
+        window.onload = function() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            // 简单模拟图表数据
+            const data = {
+                labels: ['ResNet-50', 'EfficientNet-B0', 'Vision Transformer', 'Our Model'],
+                datasets: [{
+                    label: '准确率 (%)',
+                    data: [93.9, 94.5, 94.8, 95.2],
+                    backgroundColor: [
+                        'rgba(52, 152, 219, 0.7)',
+                        'rgba(46, 204, 113, 0.7)',
+                        'rgba(155, 89, 182, 0.7)',
+                        'rgba(231, 76, 60, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(52, 152, 219)',
+                        'rgb(46, 204, 113)',
+                        'rgb(155, 89, 182)',
+                        'rgb(231, 76, 60)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+            
+            // 创建条形图
+            new Chart(ctx, {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 90,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '准确率 (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
